@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Portfolio</title>
+  <style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background-color: #e6f2ff;
+}
+
+section {
+  margin: 40px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#projects p {
+  background: lightblue;
+  padding: 10px;
+  margin: 5px;
+  border-radius: 5px;
+}
+
+</style>
+</head>
+<body>
+
+<h1>Dhana's Portfolio</h1>
+
+<section>
+  <h2>About Me</h2>
+  <p>I am an aspiring Frontend Developer with a knowledge in HTML, CSS, and JavaScript. 
+     I have experience building responsive and interactive web interfaces. 
+     Currently, I am expanding my skills by learning backend technologies like Node.js 
+     and MongoDB.</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <p><b>Frontend:</b> HTML, CSS, JavaScript</p>
+  <p><b>Programming:</b> Java, ADSAA (basics), DataBase Management System </p>
+  </section>
+
+<section>
+  <h2>Projects</h2>
+  <button onclick="loadProjects()">Show Projects</button>
+  <div id="projects"></div>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <p>Email: dhanagorli6@gmail.com</p>
+  <p>Phone: 9704072942</p>
+</section>
+
+<script>
+function loadProjects() {
+  fetch('http://localhost:5000/projects')
+    .then(res => res.json())
+    .then(data => {
+      let output = "";
+      data.forEach(p => {
+        output += `<p>📌 ${p.title}</p>`;
+      });
+      document.getElementById("projects").innerHTML = output;
+    });
+}
+</script>
+</body>
+</html>
